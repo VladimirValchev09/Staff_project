@@ -1,0 +1,66 @@
+
+public abstract class Staff {
+private String nameStaff;
+private String EGN;
+private String address;
+private double salary;
+public Staff(String nameStaff, String eGN, String address, double salary) {
+	
+	this.nameStaff=nameStaff;
+	this.nameStaff = nameStaff;
+	this.setEGN(eGN);
+	this.address = address;
+	this.salary = salary;
+
+}
+public Staff() {
+	
+}
+public String getNameStaff() {
+	return nameStaff;
+}
+public void setNameStaff(String nameStaff) {
+	this.nameStaff = nameStaff;
+}
+public String getEGN() {
+	return EGN;
+}
+public void setEGN(String eGN) {
+	if(eGN.length()!=10)
+		throw new IllegalArgumentException("Wrong EGN!");
+	EGN = eGN;
+}
+public String gender() {
+	String g="";
+	int p=Integer.parseInt(EGN.charAt(8)+"");
+	if(p%2==0)
+		g="M";
+	else
+		g="F";
+	return g;
+}
+public String city() {
+	String []adr=address.split(",");
+	return adr[0];
+}
+public String getAddress() {
+	return address;
+}
+public void setAddress(String address) {
+	this.address = address;
+}
+public double getSalary() {
+	return salary;
+}
+public void setSalary(double salary) {
+	this.salary = salary;
+}
+@Override
+public String toString() {
+	return "Staff [nameStaff=" + nameStaff + ", EGN=" + EGN + ", address=" + address + ", salary=" + salary + "]";
+}
+
+
+
+
+}

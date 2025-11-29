@@ -1,0 +1,40 @@
+
+public class Depart extends Staff {
+private String nameDepart;
+private int cnt;
+public Depart() {
+	super();
+	// TODO Auto-generated constructor stub
+}
+public Depart(String nameStaff, String eGN, String address, double salary, String nameDepart, int cnt ) {
+	super(nameStaff, eGN, address, salary);
+	setNameDepart(nameDepart);
+	setCnt(cnt);
+}
+public String getNameDepart() {
+	return nameDepart;
+}
+public void setNameDepart(String nameDepart) {
+	this.nameDepart = nameDepart;
+}
+public int getCnt() {
+	return cnt;
+}
+public void setCnt(int cnt) {
+	this.cnt = cnt;
+}
+@Override
+public String toString() {
+	String s=super.toString()+"Depart [nameDepart=" + nameDepart + ", cnt=" + cnt + "]";
+	return s;
+	
+	
+}
+public boolean ITCheck() {
+	boolean b=false;
+	String p=nameDepart.toUpperCase();
+	if(p.contains("IT")) b=true;
+	return b;	
+	
+}
+}
